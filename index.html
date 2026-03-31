@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Study Tracker</h1>
+
+    <!-- Task input form -->
+    <form id="task-form">
+      <input
+        type="text"
+        id="task-input"
+        placeholder="Add a new study task..."
+        autocomplete="off"
+      />
+      <button type="submit">Add Task</button>
+    </form>
+
+    <!-- Task list -->
+    <ul id="task-list"></ul>
+    <p id="empty-msg">No tasks yet. Add one above.</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

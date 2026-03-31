@@ -1,0 +1,167 @@
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #0f172a;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3rem 1rem;
+  color: #e2e8f0;
+}
+
+/* Centered container */
+.container {
+  background: #1e293b;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+  padding: 2rem 2.5rem;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Heading */
+h1 {
+  font-size: 1.8rem;
+  color: #f1f5f9;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+/* Input form */
+#task-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+#task-input {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  background: #0f172a;
+  border: 1.5px solid #334155;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  color: #e2e8f0;
+  transition: border-color 0.2s;
+}
+
+#task-input::placeholder {
+  color: #475569;
+}
+
+#task-input:focus {
+  border-color: #818cf8;
+}
+
+/* Add button */
+#task-form button {
+  padding: 0.65rem 1.2rem;
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+#task-form button:hover {
+  background: #4f46e5;
+}
+
+/* Task list */
+#task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Individual task item */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #334155;
+  border-radius: 8px;
+  background: #0f172a;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+/* Completed task styling */
+.task-item.completed {
+  background: #1e293b;
+  border-color: #1e293b;
+}
+
+/* Checkbox */
+.task-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #818cf8;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Task title */
+.task-title {
+  flex: 1;
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  word-break: break-word;
+}
+
+/* Line-through for completed tasks */
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: #475569;
+}
+
+/* Delete button */
+.delete-btn {
+  background: none;
+  border: none;
+  color: #f87171;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0 0.25rem;
+  line-height: 1;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  color: #ef4444;
+}
+
+/* Empty state message */
+#empty-msg {
+  text-align: center;
+  color: #475569;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+/* Shake animation for empty input attempt */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-6px); }
+  75%       { transform: translateX(6px); }
+}
+
+.shake {
+  animation: shake 0.3s ease;
+  border-color: #f87171 !important;
+}
